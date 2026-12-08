@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --font-inter-sans: "Inter Variable", sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono Variable", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+.leaflet-control-attribution {
+  font-size: 8px !important;
+  padding: 1px 3px !important;
+  opacity: 0.6;
+  background: rgba(255, 255, 255, 0.6) !important;
+}
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: var(--font-jetbrains-mono);
+}
