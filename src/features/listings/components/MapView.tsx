@@ -1,4 +1,10 @@
-import { MapContainer, TileLayer, Marker, Popup, AttributionControl } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  AttributionControl,
+} from "react-leaflet";
 import { useEffect, useState } from "react";
 
 type Props = {
@@ -27,10 +33,7 @@ export default function MapView({ lat, lon, title }: Props) {
       key={`${lat}-${lon}`}
       attributionControl={false}
     >
-      <AttributionControl
-        position="bottomright"
-        prefix={false}
-      />
+      <AttributionControl position="bottomright" prefix={false} />
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

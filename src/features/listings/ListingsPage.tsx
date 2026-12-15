@@ -1,6 +1,12 @@
-import { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import MapView from "./MapView";
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import MapView from "./components/MapView";
 
 const PAGE_SIZE = 10;
 
@@ -135,7 +141,7 @@ const labelClass =
 const buttonClass =
   "inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40";
 
-export default function Page() {
+export default function ListingsPage() {
   const [listings, setListings] = useState<Listing[]>([]);
 
   const [loading, setLoading] = useState(true);
