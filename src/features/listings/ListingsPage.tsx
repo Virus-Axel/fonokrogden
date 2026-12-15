@@ -182,10 +182,6 @@ export default function ListingsPage() {
   const listingsRef = useRef<Listing[]>([]);
   listingsRef.current = listings;
 
-  // ============================================================
-  // LOAD LISTINGS
-  // ============================================================
-
   useEffect(() => {
     let cancelled = false;
 
@@ -260,10 +256,6 @@ export default function ListingsPage() {
       cancelled = true;
     };
   }, []);
-
-  // ============================================================
-  // LOCATION AUTOCOMPLETE
-  // ============================================================
 
   useEffect(() => {
     let cancelled = false;
@@ -342,10 +334,6 @@ export default function ListingsPage() {
     setShowSuggestions(false);
   }
 
-  // ============================================================
-  // PRICE FILTERING
-  // ============================================================
-
   const minimum =
     minPrice.trim() !== "" ? Number(minPrice) : null;
 
@@ -391,10 +379,6 @@ export default function ListingsPage() {
 
     return true;
   });
-
-  // ============================================================
-  // SORTING
-  // ============================================================
 
   const isDistanceSort =
     sortOrder === "distance-asc" || sortOrder === "distance-desc";
@@ -500,10 +484,6 @@ export default function ListingsPage() {
       }
     };
   }, [page]);
-
-  // ============================================================
-  // GEOCODE ALL LISTINGS WHEN DISTANCE SORTING IS ACTIVE
-  // ============================================================
 
   useEffect(() => {
     const currentRequestId =
@@ -625,13 +605,6 @@ export default function ListingsPage() {
     catalogueLoading,
   ]);
 
-  // ============================================================
-  // GEOCODE VISIBLE LISTINGS
-  //
-  // Used during normal browsing. When distance sorting is active,
-  // the full-catalogue geocoding effect handles this instead.
-  // ============================================================
-
   useEffect(() => {
     const currentRequestId = ++geocodeRequestId.current;
 
@@ -718,10 +691,6 @@ export default function ListingsPage() {
     };
   }, [visibleListingKey, sortOrder]);
 
-  // ============================================================
-  // PAGINATION
-  // ============================================================
-
   function goToPreviousPage() {
     if (currentPage > 1) {
       shouldScrollToPagination.current = true;
@@ -735,10 +704,6 @@ export default function ListingsPage() {
       setPage(currentPage + 1);
     }
   }
-
-  // ============================================================
-  // RENDER
-  // ============================================================
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -1305,10 +1270,6 @@ export default function ListingsPage() {
   );
 }
 
-// ============================================================
-// MOBILE-FRIENDLY PRICE RANGE SLIDER
-// ============================================================
-
 type PriceRangeSliderProps = {
   min: number;
   max: number;
@@ -1604,10 +1565,6 @@ function PriceRangeSlider({
   );
 }
 
-// ============================================================
-// PROGRESS BAR
-// ============================================================
-
 type ProgressBarProps = {
   current: number;
   total: number;
@@ -1631,10 +1588,6 @@ function ProgressBar({
     </div>
   );
 }
-
-// ============================================================
-// PAGINATION
-// ============================================================
 
 type PaginationProps = {
   page: number;

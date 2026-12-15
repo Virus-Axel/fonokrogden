@@ -42,10 +42,6 @@ export const NetworkConfigPage: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [savedPath, setSavedPath] = useState<string | null>(null);
 
-    // -------------------------------------------------------------------------
-    // Load networks
-    // -------------------------------------------------------------------------
-
     const refreshNetworks = useCallback(async (showCompletion = false) => {
         setLoadingNetworks(true);
         setRefreshComplete(false);
@@ -84,10 +80,6 @@ export const NetworkConfigPage: React.FC = () => {
     useEffect(() => {
         refreshNetworks();
     }, [refreshNetworks]);
-
-    // -------------------------------------------------------------------------
-    // Enable / disable network
-    // -------------------------------------------------------------------------
 
     async function toggleNetwork(network: Lan) {
         setError(null);
@@ -153,10 +145,6 @@ export const NetworkConfigPage: React.FC = () => {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // Rescan enabled network
-    // -------------------------------------------------------------------------
-
     async function rescanNetwork(network: Lan) {
         setScanningNetwork(network.id);
         setError(null);
@@ -194,10 +182,6 @@ export const NetworkConfigPage: React.FC = () => {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // Host selection
-    // -------------------------------------------------------------------------
-
     function toggleHost(ip: string, networkCidr: string) {
         setHosts((previous) =>
             previous.map((host) =>
@@ -207,10 +191,6 @@ export const NetworkConfigPage: React.FC = () => {
             )
         );
     }
-
-    // -------------------------------------------------------------------------
-    // Save profile
-    // -------------------------------------------------------------------------
 
     async function confirmSetup() {
         setSaving(true);
@@ -246,10 +226,6 @@ export const NetworkConfigPage: React.FC = () => {
             setSaving(false);
         }
     }
-
-    // -------------------------------------------------------------------------
-    // Render
-    // -------------------------------------------------------------------------
 
     const enabledNetworks = networks.filter(
         (network) => network.whitelisted

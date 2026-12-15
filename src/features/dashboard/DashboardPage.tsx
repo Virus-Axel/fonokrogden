@@ -2,10 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useRef, useState } from "react";
 
-// -----------------------------------------------------------------------------
-// Types
-// -----------------------------------------------------------------------------
-
 type ProfileHost = {
     ip: string;
     hostname: string;
@@ -75,10 +71,6 @@ type ServerOutput = {
 
 const POLL_INTERVAL = 5000;
 
-// -----------------------------------------------------------------------------
-// VGA colors
-// -----------------------------------------------------------------------------
-
 const VGA_COLORS = [
     "#000000",
     "#0000AA",
@@ -97,10 +89,6 @@ const VGA_COLORS = [
     "#FFFF55",
     "#FFFFFF",
 ];
-
-// -----------------------------------------------------------------------------
-// VCSA terminal renderer
-// -----------------------------------------------------------------------------
 
 function VcsaTerminal({ screen }: { screen: VcsaScreen }) {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -134,10 +122,6 @@ function VcsaTerminal({ screen }: { screen: VcsaScreen }) {
             )
             : screen.rows;
 
-    // -------------------------------------------------------------------------
-    // Observe container dimensions
-    // -------------------------------------------------------------------------
-
     useEffect(() => {
         const element = containerRef.current;
 
@@ -159,10 +143,6 @@ function VcsaTerminal({ screen }: { screen: VcsaScreen }) {
 
         return () => observer.disconnect();
     }, []);
-
-    // -------------------------------------------------------------------------
-    // Wrap terminal rows
-    // -------------------------------------------------------------------------
 
     const wrappedLines: VcsaCell[][] = [];
 
@@ -190,15 +170,7 @@ function VcsaTerminal({ screen }: { screen: VcsaScreen }) {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // Keep the bottom of the terminal visible
-    // -------------------------------------------------------------------------
-
     const visibleWrappedLines = wrappedLines.slice(-visibleLines);
-
-    // -------------------------------------------------------------------------
-    // Render
-    // -------------------------------------------------------------------------
 
     return (
         <>
@@ -267,10 +239,6 @@ function VcsaTerminal({ screen }: { screen: VcsaScreen }) {
         </>
     );
 }
-
-// -----------------------------------------------------------------------------
-// Terminal panel
-// -----------------------------------------------------------------------------
 
 function TerminalPanel({
     host,
@@ -473,10 +441,6 @@ function TerminalPanel({
     );
 }
 
-// -----------------------------------------------------------------------------
-// Dashboard
-// -----------------------------------------------------------------------------
-
 export const DashboardPage: React.FC = () => {
     const [hosts, setHosts] = useState<ProfileHost[]>([]);
     const [loading, setLoading] = useState(true);
@@ -525,10 +489,6 @@ export const DashboardPage: React.FC = () => {
         (host) => !host.username || !host.hostKeyFingerprint
     );
 
-    // -------------------------------------------------------------------------
-    // Load profile
-    // -------------------------------------------------------------------------
-
     useEffect(() => {
         async function loadProfile() {
             try {
@@ -567,10 +527,6 @@ export const DashboardPage: React.FC = () => {
 
         loadProfile();
     }, []);
-
-    // -------------------------------------------------------------------------
-    // Poll servers
-    // -------------------------------------------------------------------------
 
     useEffect(() => {
         const configuredHosts = hosts.filter(
@@ -659,10 +615,6 @@ export const DashboardPage: React.FC = () => {
             clearInterval(interval);
         };
     }, [hosts]);
-
-    // -------------------------------------------------------------------------
-    // Custom commands
-    // -------------------------------------------------------------------------
 
     async function persistCustomCommands(commands: CustomCommand[]) {
         setCommandBusy(true);
@@ -769,10 +721,6 @@ export const DashboardPage: React.FC = () => {
         setPendingSudoCommand(null);
         await runCustomCommand(host, command, password);
     }
-
-    // -------------------------------------------------------------------------
-    // SSH setup
-    // -------------------------------------------------------------------------
 
     function beginSshSetup() {
         const needsSetup = hosts.filter(
@@ -893,10 +841,6 @@ export const DashboardPage: React.FC = () => {
             setSetupBusy(false);
         }
     }
-
-    // -------------------------------------------------------------------------
-    // Render
-    // -------------------------------------------------------------------------
 
     return (
         <main className="min-h-screen bg-zinc-950 text-zinc-100">
