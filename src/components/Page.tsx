@@ -1172,10 +1172,11 @@ export default function Page() {
                   return (
                     <article
                       key={item.id}
-                      className="group grid grid-cols-[112px_minmax(0,1fr)_140px] gap-3 rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm transition duration-200 hover:border-slate-300 hover:shadow-md sm:gap-4 sm:p-4 lg:grid-cols-[140px_minmax(0,1fr)_300px]"                    >
+                      className="group grid grid-cols-[140px_minmax(0,1fr)] gap-3 rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm transition duration-200 hover:border-slate-300 hover:shadow-md sm:gap-4 sm:p-4 lg:grid-cols-[140px_minmax(0,1fr)_300px]"
+                    >
                       {/* IMAGE */}
                       {item.image ? (
-                        <div className="col-start-1 row-start-1 h-24 overflow-hidden rounded-lg bg-slate-100 sm:row-span-2 sm:h-28 lg:h-32">
+                        <div className="col-start-1 row-start-1 h-24 overflow-hidden rounded-lg bg-slate-100 sm:h-28 lg:row-span-2 lg:h-32">
                           <img
                             src={item.image}
                             alt={item.title}
@@ -1183,7 +1184,7 @@ export default function Page() {
                           />
                         </div>
                       ) : (
-                        <div className="col-start-1 row-start-1 flex h-24 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-400 sm:row-span-2 sm:h-28 lg:h-32">
+                        <div className="col-start-1 row-start-1 flex h-24 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-400 sm:h-28 lg:row-span-2 lg:h-32">
                           No image
                         </div>
                       )}
@@ -1259,7 +1260,7 @@ export default function Page() {
                       </div>
 
                       {/* MAP */}
-                      <div className="col-start-3 row-start-1 row-span-2 h-28 overflow-hidden rounded-lg bg-slate-100 lg:h-32">
+                      <div className="col-start-1 row-start-2 h-24 overflow-hidden rounded-lg bg-slate-100 sm:h-28 lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:h-32">
                         {hasMap ? (
                           <MapView
                             lat={item.lat!}
