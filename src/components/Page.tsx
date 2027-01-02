@@ -1172,7 +1172,7 @@ export default function Page() {
                   return (
                     <article
                       key={item.id}
-                      className="group grid grid-cols-[112px_minmax(0,1fr)] gap-3 rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm transition duration-200 hover:border-slate-300 hover:shadow-md sm:gap-4 sm:p-4 lg:grid-cols-[140px_minmax(0,1fr)_300px]"
+                      className="group grid grid-cols-[128px_minmax(0,1fr)] gap-3 rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm transition duration-200 hover:border-slate-300 hover:shadow-md sm:gap-4 sm:p-4 lg:grid-cols-[140px_minmax(0,1fr)_300px]"
                     >
                       {/* IMAGE */}
                       {item.image ? (
